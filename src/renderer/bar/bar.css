@@ -1,0 +1,259 @@
+@import '@fontsource-variable/figtree';
+
+:root {
+  --spring: linear(0, 0.005, 0.019 1.8%, 0.079 3.9%, 0.476 13.5%, 0.663 19.1%, 0.738 22%, 0.8 25.1%, 0.852 28.4%, 0.894 32%, 0.928 36%, 0.953 40.5%, 0.972 45.6%, 0.985 51.6%, 0.997 67.3%, 1);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Figtree Variable', 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+
+.stage {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0;
+  box-sizing: border-box;
+}
+
+.creator {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #1a1a1a;
+  color: #fcfcfb;
+  font-size: 11.5px;
+  animation: enter 340ms var(--spring);
+}
+
+/* parada, a barra é fina demais para acertar: a área do mouse vai um pouco além dela */
+.dock {
+  padding: 8px 12px 10px;
+}
+
+.rec {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 290px;
+  padding: 3px 4px 3px 11px;
+  border-radius: 999px;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rec > i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #ff6c4c;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.rec.alert {
+  border-color: rgba(255, 99, 99, 0.6);
+}
+.rec b {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 8px;
+  width: 40px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.5);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.22);
+  color: #fcfcfb;
+  overflow: hidden;
+  transition:
+    width 320ms var(--spring),
+    height 320ms var(--spring),
+    background-color 200ms;
+}
+.dock:hover .pill.idle {
+  width: 84px;
+  height: 34px;
+  background: #1a1a1a;
+  border-color: rgb(233 232 225 / 0.28);
+}
+.dock:hover .pill.idle.in-meeting {
+  width: 50px;
+}
+.pill.listening,
+.pill.processing,
+.pill.message {
+  height: 36px;
+  background: #1a1a1a;
+  border-color: rgb(233 232 225 / 0.28);
+  animation: enter 340ms var(--spring);
+}
+.pill.listening {
+  width: 150px;
+}
+.pill.listening.handsfree {
+  width: 204px;
+  justify-content: space-between;
+  padding: 0 5px;
+}
+.pill.processing {
+  width: 76px;
+}
+.pill.message {
+  width: auto;
+  max-width: 310px;
+  padding: 0 16px;
+}
+.pill.message.error {
+  border-color: rgb(255 108 76 / 0.75);
+}
+@keyframes enter {
+  from {
+    scale: 0.8;
+  }
+  60% {
+    scale: 1.05;
+  }
+}
+
+button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+svg {
+  width: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tool {
+  flex: 1;
+  height: 100%;
+}
+.tool:hover {
+  background: #353534;
+}
+.tool svg {
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    opacity 150ms,
+    scale 320ms var(--spring);
+}
+.dock:hover .tool svg {
+  opacity: 1;
+  scale: 1;
+}
+.round {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 50%;
+  background: #464544;
+  transition: background-color 150ms;
+}
+.round:hover {
+  background: #5b5b59;
+}
+.round svg {
+  width: 14px;
+}
+.round.stop {
+  background: #ff6c4c;
+}
+.round.stop:hover {
+  background: #ff8469;
+}
+.round .square {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #fcfcfb;
+  animation: none;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+}
+.wave span {
+  width: 3px;
+  height: 24px;
+  border-radius: 2px;
+  background: #fcfcfb;
+  transform: scaleY(0.16);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+.dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: bounce 900ms ease-in-out infinite;
+}
+.dots span:nth-child(2) {
+  animation-delay: 120ms;
+}
+.dots span:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.msg {
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

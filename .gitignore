@@ -1,0 +1,5 @@
+node_modules
+out
+dist
+# cache que o PowerShell cria ao rodar os testes
+Microsoft
