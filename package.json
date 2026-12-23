@@ -13,7 +13,8 @@
     "start": "electron-vite preview",
     "typecheck": "tsc --noEmit",
     "icons": "electron scripts/make-icons.cjs",
-    "dist": "npm run build && electron-builder --win"
+    "dist": "npm run build && electron-builder --win",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "uiohook-napi": "^1.5.4"

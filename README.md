@@ -1,7 +1,16 @@
 # To Voice
 
 Ditado por voz para qualquer app do Windows: segure o atalho, fale, solte, e o texto formatado aparece onde está o cursor.
-Reconstrução independente do fluxo do Wispr Flow (veja `../docs/wispr-flow-engenharia-reversa.md`), com transcrição e formatação via **Groq** usando a sua chave.
+Transcrição e formatação via **Groq**, usando a sua chave. Projeto independente, inspirado no Wispr Flow e sem ligação com ele.
+
+## Baixar
+
+**[Baixar o To Voice para Windows](https://github.com/MatheusFigueiredo18/to-voice/releases/latest/download/To-Voice-Setup.exe)** (sempre a última versão; as anteriores ficam em [Releases](https://github.com/MatheusFigueiredo18/to-voice/releases))
+
+1. Abra o `To-Voice-Setup.exe`. O instalador não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador": clique em **Mais informações** e **Executar assim mesmo**.
+2. Na primeira abertura, cole a sua chave da Groq, criada em [console.groq.com/keys](https://console.groq.com/keys).
+
+Para atualizar, baixe e instale por cima: configurações, histórico e reuniões continuam no computador.
 
 ## Usar
 
@@ -71,6 +80,7 @@ node --no-warnings scripts/check-corrections.mts
 node --no-warnings scripts/check-insights.mts
 node --no-warnings scripts/check-extras.mts
 npm run dist       # gera dist/To Voice Setup <versão>.exe
+npm run release    # confere, gera o instalador e publica a versão do package.json no GitHub
 ```
 
 ## Arquitetura

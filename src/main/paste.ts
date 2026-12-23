@@ -56,7 +56,6 @@ export async function copySelection(beforeKeys?: () => void): Promise<string> {
 
 /**
  * Insere texto no app em foco: salva o clipboard, cola com Ctrl+V e restaura.
- * Mesma estratégia do helper nativo do Wispr (DelayedClipboardManager).
  */
 export async function pasteText(text: string, beforeKeys?: () => void): Promise<void> {
   const saved = snapshot()
