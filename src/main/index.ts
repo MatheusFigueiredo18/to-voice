@@ -63,6 +63,7 @@ import {
   takeEnterCommand,
   whisperPrompt
 } from './textProcessing'
+import { restoreTransparency, stopRestoring, WM_DWMCOMPOSITIONCHANGED } from './transparency'
 import { milestone, streaks } from '../shared/stats'
 import { DEFAULT_SETTINGS } from '../shared/types'
 import type {
@@ -252,6 +253,7 @@ function createBar(): void {
   bar.setAlwaysOnTop(true, 'screen-saver')
   bar.setIgnoreMouseEvents(true, { forward: true })
   bar.webContents.on('render-process-gone', onBarCrashed)
+  bar.hookWindowMessage(WM_DWMCOMPOSITIONCHANGED, () => restoreTransparency([bar, noticeWin]))
   positionBar()
   bar.setContentProtection(store.settings.hideFromCapture)
   load(bar, 'bar')
@@ -1579,6 +1581,9 @@ if (!app.requestSingleInstanceLock()) {
     screen.on('display-metrics-changed', () => positionBar())
     screen.on('display-removed', () => positionBar())
     setInterval(followCursor, FOLLOW_MS)
+    app.on('child-process-gone', (_e, details) => {
+      if (details.type === 'GPU') restoreTransparency([bar, noticeWin])
+    })
     syncAudioHelper()
     setInterval(() => void pollCalls(), CALL_POLL_MS)
     void refreshCalendar()
@@ -1598,6 +1603,7 @@ if (!app.requestSingleInstanceLock()) {
   })
   app.on('will-quit', () => {
     globalShortcut.unregisterAll()
+    stopRestoring()
     hotkeys?.stopHook()
     foreground.stop()
     audioHelper.stop()

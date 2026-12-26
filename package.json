@@ -1,7 +1,7 @@
 {
   "name": "to-voice",
   "productName": "To Voice",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Ditado por voz em qualquer app do Windows",
   "main": "out/main/index.js",
   "author": "Matheus Felipe Costa",
